@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusCare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fafbfc;--ink:#14202b;--mute:#5d6b78;--line:#dde3e8;--card:#fff;--acc:#0f7b5f;--accink:#fff;--warn:#fff4d6;--warnink:#5a4300;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--ink:#e8eef3;--mute:#93a1ad;--line:#27323c;--card:#161e26;--acc:#3fc79f;--accink:#06231a;--warn:#2d2610;--warnink:#f0d78a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--ink:#e8eef3;--mute:#93a1ad;--line:#27323c;--card:#161e26;--acc:#3fc79f;--accink:#06231a;--warn:#2d2610;--warnink:#f0d78a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 10px}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px}
+nav a{font-size:15px;color:var(--mute);margin-left:18px}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.08;letter-spacing:-.03em;margin:56px 0 16px;font-weight:700}
+h2{font-size:28px;letter-spacing:-.02em;margin:44px 0 8px}
+p.lead{color:var(--mute);font-size:19px;margin:0 0 30px;max-width:30em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:500;font-size:16px;padding:13px 22px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--warn);color:var(--warnink);padding:12px 16px;border-radius:10px;font-size:15px;margin:34px 0 0}
+.how{margin:56px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.how li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}
+.how b{min-width:128px;font-weight:500}
+.how span{color:var(--mute)}
+label{display:block;font-weight:500;font-size:15px;margin:20px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+small{color:var(--mute);font-size:14px;display:block;margin-top:6px}
+form .btn{margin-top:26px}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
+.id{font-size:34px;font-weight:700;letter-spacing:.02em;margin:8px 0}
+.tl{list-style:none;margin:28px 0 0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:6px 0 18px;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:-26px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tl li.done{color:var(--ink)}
+.tl li.done::before{background:var(--acc);border-color:var(--acc)}
+.tl li.now{font-weight:700}
+.tl em{display:block;font-style:normal;font-size:14px;color:var(--mute);font-weight:400}
+.card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.card p{margin:8px 0 12px}
+.card .ctl{display:flex;gap:10px;flex-wrap:wrap}
+.card select{width:auto;padding:8px 10px;font-size:14px}
+.view{display:none;padding-bottom:70px}
+.view.on{display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+@media (max-width:520px){.how li{flex-direction:column;gap:2px}nav a{margin-left:12px}}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:f .25s ease-out}@keyframes f{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="#home"><i></i>CampusCare</a>
+<nav><a href="#report" data-n="report">Report</a><a href="#status" data-n="status">Status</a><a href="#idea" data-n="idea">Ideas</a><a href="#staff" data-n="staff">Staff</a></nav>
+</header>
+
+<main>
+<section class="view" id="v-home">
+<h1>Spot a problem.<br>Tell us. Track it.</h1>
+<p class="lead">One place for students to report campus problems and share ideas, and to see what happens next.</p>
+<div class="btns"><a class="btn p" href="#report">Report a problem</a><a class="btn" href="#idea">Share an idea</a><a class="btn" href="#status">Check status</a></div>
+<p class="note">In an emergency, contact campus security or emergency services directly. CampusCare is for non-emergency concerns.</p>
+<ol class="how">
+<li><b>Choose a category</b><span>Facilities, cleanliness, accessibility, services, or safety hazards.</span></li>
+<li><b>Add the location</b><span>Pick the place and describe what you saw.</span></li>
+<li><b>Get a report ID</b><span>Use it any time to check progress.</span></li>
+<li><b>See it resolved</b><span>Updates appear as staff review and act.</span></li>
+</ol>
+</section>
+
+<section class="view" id="v-report">
+<h2>Report a problem</h2>
+<p class="lead" style="font-size:16px">Three fields are enough for staff to act.</p>
+<form id="rf" novalidate>
+<label for="cat">Category</label>
+<select id="cat"><option value="">Select a category</option><option>Facilities</option><option>Cleanliness</option><option>Accessibility</option><option>Services</option><option>Safety (non-emergency)</option><option>Other</option></select>
+<label for="loc">Location</label>
+<input id="loc" placeholder="For example: Block A, second floor washroom">
+<label for="desc">What’s wrong?</label>
+<textarea id="desc" placeholder="Describe the problem in a sentence or two."></textarea>
+<label for="con">Contact (optional)</label>
+<input id="con" placeholder="Email or phone, only if you want a reply">
+<small>Only authorized staff can see contact details. Leave it blank to stay anonymous.</small>
+<div class="err" id="rerr" role="alert"></div>
+<button class="btn p" type="submit">Submit report</button>
+</form>
+</section>
+
+<section class="view" id="v-done">
+<h2>Report received</h2>
+<p class="lead" style="margin-bottom:6px">Save this ID to check progress.</p>
+<div class="id" id="newid"></div>
+<div class="btns" style="margin-top:20px"><button class="btn p" id="goStatus">Check status</button><a class="btn" href="#home">Back home</a></div>
+</section>
+
+<section class="view" id="v-status">
+<h2>Check status</h2>
+<form id="sf" novalidate>
+<label for="sid">Report ID</label>
+<input id="sid" placeholder="For example: CC-1042" autocapitalize="characters">
+<div class="err" id="serr" role="alert"></div>
+<button class="btn p" type="submit">Check status</button>
+</form>
+<div id="sres"></div>
+</section>
+
+<section class="view" id="v-idea">
+<h2>Share an idea</h2>
+<p class="lead" style="font-size:16px">Small or big, ideas for improving campus life are welcome.</p>
+<form id="if" novalidate>
+<label for="iarea">Area</label>
+<input id="iarea" placeholder="For example: Library, canteen, transport">
+<label for="itxt">Your idea</label>
+<textarea id="itxt" placeholder="What would you change, and how would it help?"></textarea>
+<div class="err" id="ierr" role="alert"></div>
+<button class="btn p" type="submit">Send idea</button>
+</form>
+<p id="iok" class="note" style="display:none">Thanks. Your idea was sent for review.</p>
+</section>
+
+<section class="view" id="v-staff">
+<h2>Staff queue</h2>
+<p class="note" style="margin-top:0">Demo view. A real launch needs staff sign-in so only authorized people see reports.</p>
+<div id="queue"></div>
+</section>
+</main>
+
+<footer>CampusCare is a concept project for Design Thinking Lab (HSMC-101), Graphic Era Hill University, Bhimtal Campus.</footer>
+</div>
+
+<script>
+(function(){
+var STAT=["Received","Under review","In progress","Resolved"];
+var TEAMS=["Unassigned","Maintenance","Housekeeping","Administration","Library","Security"];
+var mem={reports:null,ideas:[]};
+function load(){
+  if(mem.reports)return mem.reports;
+  try{var r=localStorage.getItem("cc_reports");if(r){mem.reports=JSON.parse(r);return mem.reports}}catch(e){}
+  mem.reports=[{id:"CC-1041",cat:"Facilities",loc:"Block B, room 204",desc:"Ceiling fan makes a loud noise and wobbles.",st:2,team:"Maintenance",t:[Date.now()-864e5*3,Date.now()-864e5*2,Date.now()-864e5]}];
+  return mem.reports;
+}
+function save(){try{localStorage.setItem("cc_reports",JSON.stringify(mem.reports))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(t){return new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+
+var views=["home","report","done","status","idea","staff"];
+function route(){
+  var h=(location.hash||"#home").slice(1);if(views.indexOf(h)<0)h="home";
+  views.forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});
+  document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.n===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(h==="staff")renderQueue();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+$("rf").addEventListener("submit",function(e){
+  e.preventDefault();
+  var c=$("cat").value,l=$("loc").value.trim(),d=$("desc").value.trim();
+  if(!c||!l||!d){$("rerr").textContent="Add a category, location and description to submit.";return}
+  $("rerr").textContent="";
+  var rs=load(),n=1042+rs.length,id="CC-"+n;
+  rs.push({id:id,cat:c,loc:l,desc:d,st:0,team:"Unassigned",t:[Date.now()]});save();
+  $("newid").textContent=id;$("rf").reset();location.hash="done";
+});
+$("goStatus").addEventListener("click",function(){$("sid").value=$("newid").textContent;location.hash="status";showStatus()});
+
+function showStatus(){
+  var q=$("sid").value.trim().toUpperCase(),out=$("sres");
+  var r=load().filter(function(x){return x.id===q})[0];
+  if(!q){$("serr").textContent="Enter your report ID.";out.innerHTML="";return}
+  if(!r){$("serr").textContent="No report found with that ID. Check it and try again.";out.innerHTML="";return}
+  $("serr").textContent="";
+  var h='<div class="card" style="margin-top:28px"><div class="row"><span>'+esc(r.cat)+'</span><span>'+esc(r.loc)+'</span></div><p>'+esc(r.desc)+'</p></div><ul class="tl">';
+  STAT.forEach(function(s,i){
+    var cls=i<r.st?"done":i===r.st?"done now":"";
+    h+='<li class="'+cls+'">'+s+(r.t[i]&&i<=r.st?'<em>'+fmt(r.t[i])+'</em>':'')+'</li>';
+  });
+  out.innerHTML=h+'</ul>';
+}
+$("sf").addEventListener("submit",function(e){e.preventDefault();showStatus()});
+
+$("if").addEventListener("submit",function(e){
+  e.preventDefault();
+  var a=$("iarea").value.trim(),t=$("itxt").value.trim();
+  if(!a||!t){$("ierr").textContent="Add an area and your idea to send it.";$("iok").style.display="none";return}
+  $("ierr").textContent="";mem.ideas.push({area:a,text:t});$("if").reset();$("iok").style.display="block";
+});
+
+function renderQueue(){
+  var rs=load(),h="";
+  rs.slice().reverse().forEach(function(r){
+    var i=rs.indexOf(r);
+    h+='<div class="card"><div class="row"><span><b style="color:var(--ink)">'+r.id+'</b> · '+esc(r.cat)+'</span><span>'+esc(r.loc)+'</span></div><p>'+esc(r.desc)+'</p><div class="ctl">'
+    +'<select aria-label="Status for '+r.id+'" data-i="'+i+'" data-k="st">'+STAT.map(function(s,k){return'<option value="'+k+'"'+(k===r.st?" selected":"")+'>'+s+'</option>'}).join("")+'</select>'
+    +'<select aria-label="Team for '+r.id+'" data-i="'+i+'" data-k="team">'+TEAMS.map(function(t){return'<option'+(t===r.team?" selected":"")+'>'+t+'</option>'}).join("")+'</select></div></div>';
+  });
+  $("queue").innerHTML=h||'<p class="lead">No reports yet. New reports appear here.</p>';
+}
+$("queue").addEventListener("change",function(e){
+  var s=e.target,i=+s.dataset.i,rs=load();if(isNaN(i))return;
+  if(s.dataset.k==="st"){var v=+s.value;rs[i].st=v;while(rs[i].t.length<=v)rs[i].t.push(Date.now())}
+  else rs[i].team=s.value;
+  save();
+});
+route();
+})();
+</script>
+</body>
+</html>
